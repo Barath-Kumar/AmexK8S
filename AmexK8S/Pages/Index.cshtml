@@ -1,0 +1,654 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>American Express — Credit Cards &amp; Rewards (Demo)</title>
+    <style>
+        :root {
+            --amex-blue: #006fcf;
+            --amex-dark-blue: #00175a;
+            --amex-navy: #002663;
+            --amex-light-bg: #f4f6f9;
+            --amex-border: #d8dee6;
+            --text-dark: #1f2933;
+            --text-muted: #52606d;
+            --gold-accent: #c8a258;
+            --platinum-accent: #a5aeb7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(90deg, var(--amex-dark-blue) 0%, var(--amex-blue) 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+            .welcome-banner strong {
+                color: #ffd97d;
+            }
+
+        /* Header / Navigation */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--amex-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-box {
+            background-color: var(--amex-blue);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.78rem;
+            line-height: 1.05;
+            letter-spacing: 0.8px;
+            padding: 6px 8px;
+            text-align: center;
+            border-radius: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: var(--amex-dark-blue);
+                font-size: 0.92rem;
+                font-weight: 600;
+            }
+
+                .nav-links a:hover {
+                    color: var(--amex-blue);
+                }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--amex-blue);
+            color: #ffffff;
+        }
+
+            .btn-primary:hover {
+                background-color: #005bb0;
+            }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--amex-blue);
+            border: 1.5px solid var(--amex-blue);
+        }
+
+            .btn-outline:hover {
+                background-color: #eef6fd;
+            }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f4f8fc 0%, #e6f0fa 100%);
+            padding: 64px 24px;
+            border-bottom: 1px solid var(--amex-border);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--amex-dark-blue);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card-visual {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 50%, #4a5568 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0, 23, 90, 0.22);
+            max-width: 390px;
+            width: 100%;
+            margin-left: auto;
+            aspect-ratio: 1.586 / 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .hero-card-visual::after {
+                content: "";
+                position: absolute;
+                top: -40%;
+                right: -30%;
+                width: 240px;
+                height: 240px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+        .card-chip {
+            width: 44px;
+            height: 32px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #e2c275 0%, #b8903d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .card-number {
+            font-family: "Courier New", monospace;
+            font-size: 1.15rem;
+            letter-spacing: 2.5px;
+            margin-top: 16px;
+        }
+
+        .card-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            opacity: 0.85;
+            text-transform: uppercase;
+        }
+
+        /* Featured Cards Section */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 56px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+            .section-header h2 {
+                font-size: 1.9rem;
+                color: var(--amex-dark-blue);
+                margin-bottom: 8px;
+            }
+
+            .section-header p {
+                color: var(--text-muted);
+            }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card-item {
+            border: 1px solid var(--amex-border);
+            border-radius: 8px;
+            padding: 24px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.2s ease;
+        }
+
+            .card-item:hover {
+                box-shadow: 0 10px 24px rgba(0, 23, 90, 0.08);
+            }
+
+        .mini-card {
+            height: 110px;
+            border-radius: 8px;
+            padding: 16px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        .mini-platinum {
+            background: linear-gradient(135deg, #6b7280 0%, #9ca3af 50%, #4b5563 100%);
+        }
+
+        .mini-gold {
+            background: linear-gradient(135deg, #b8860b 0%, #e6be6a 50%, #9c7224 100%);
+        }
+
+        .mini-blue {
+            background: linear-gradient(135deg, #003973 0%, #006fcf 100%);
+        }
+
+        .card-item h3 {
+            font-size: 1.2rem;
+            color: var(--amex-dark-blue);
+            margin-bottom: 6px;
+        }
+
+        .annual-fee {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .card-perks {
+            list-style: none;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+            .card-perks li {
+                font-size: 0.92rem;
+                padding: 5px 0 5px 20px;
+                position: relative;
+            }
+
+                .card-perks li::before {
+                    content: "✓";
+                    color: var(--amex-blue);
+                    font-weight: 700;
+                    position: absolute;
+                    left: 0;
+                }
+
+        /* Benefits Strip */
+        .benefits-strip {
+            background-color: var(--amex-light-bg);
+            border-top: 1px solid var(--amex-border);
+            border-bottom: 1px solid var(--amex-border);
+            padding: 48px 24px;
+        }
+
+        .benefits-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .benefit-box h4 {
+            color: var(--amex-dark-blue);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .benefit-box p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--amex-navy);
+            color: #d9e2ec;
+            padding: 28px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+            footer p {
+                max-width: 900px;
+                margin: 0 auto;
+                line-height: 1.6;
+            }
+
+        /* Modal for Demo Interaction */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 23, 90, 0.55);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 16px;
+        }
+
+            .modal-backdrop.open {
+                display: flex;
+            }
+
+        .modal {
+            background: #ffffff;
+            border-radius: 8px;
+            max-width: 440px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+            .modal h3 {
+                color: var(--amex-dark-blue);
+                margin-bottom: 8px;
+            }
+
+            .modal p {
+                font-size: 0.92rem;
+                color: var(--text-muted);
+                margin-bottom: 16px;
+            }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 4px;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 9px 10px;
+                border: 1px solid var(--amex-border);
+                border-radius: 4px;
+                font-size: 0.92rem;
+            }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .confirmation-msg {
+            margin-top: 12px;
+            padding: 10px;
+            background: #e6f4ea;
+            color: #137333;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            display: none;
+        }
+
+        @@media (max-width: 900px) {
+            .hero-inner,
+            .cards-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card-visual {
+                margin: 0 auto;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome Note Banner -->
+    <div class="welcome-banner">
+        <strong>Welcome!</strong> Explore our featured American Express credit card offers in this ASP.NET Core Razor Pages single-page demo.
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="brand-box">AMERICAN<br />EXPRESS</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#cards">Cards</a></li>
+                <li><a href="#benefits">Rewards &amp; Benefits</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+            <button type="button" class="btn btn-primary" onclick="openModal('Any Featured Card')">Apply Now</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <h1>Find the right card for your lifestyle.</h1>
+                <p>Earn Membership Rewards points on everyday spending, unlock airport lounge access, and enjoy world-class purchase protection.</p>
+                <div class="hero-actions">
+                    <a href="#cards" class="btn btn-primary">Explore Cards</a>
+                    <button type="button" class="btn btn-outline" onclick="openModal('Platinum Card®')">Check Eligibility</button>
+                </div>
+            </div>
+            <div class="hero-card-visual" aria-label="Platinum Card Preview">
+                <div class="card-top-row">
+                    <span class="card-title">American Express</span>
+                    <span class="card-title">Platinum</span>
+                </div>
+                <div class="card-chip"></div>
+                <div class="card-number">3759 &bull;&bull;&bull;&bull;&bull;&bull; &bull;1001</div>
+                <div class="card-bottom-row">
+                    <span>Member Since 26</span>
+                    <span>Demo Card</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cards Section -->
+    <section class="section" id="cards">
+        <div class="section-header">
+            <h2>Featured Credit Cards</h2>
+            <p>Compare benefits and choose the card that fits how you spend and travel.</p>
+        </div>
+        <div class="cards-grid">
+            <article class="card-item">
+                <div class="mini-card mini-platinum">
+                    <span>AMERICAN EXPRESS</span>
+                    <span>PLATINUM CARD</span>
+                </div>
+                <h3>Platinum Card®</h3>
+                <div class="annual-fee">Illustrative Annual Fee: Demo Tier</div>
+                <ul class="card-perks">
+                    <li>Global airport lounge collection access</li>
+                    <li>Accelerated points on flights and hotels</li>
+                    <li>Dedicated 24/7 concierge assistance</li>
+                </ul>
+                <button type="button" class="btn btn-primary" onclick="openModal('Platinum Card®')">Learn More &amp; Apply</button>
+            </article>
+
+            <article class="card-item">
+                <div class="mini-card mini-gold">
+                    <span>AMERICAN EXPRESS</span>
+                    <span>GOLD CARD</span>
+                </div>
+                <h3>Gold Card</h3>
+                <div class="annual-fee">Illustrative Annual Fee: Demo Tier</div>
+                <ul class="card-perks">
+                    <li>Bonus rewards on dining and groceries</li>
+                    <li>Flexible monthly dining statement credits</li>
+                    <li>No pre-set spending limit flexibility</li>
+                </ul>
+                <button type="button" class="btn btn-primary" onclick="openModal('Gold Card')">Learn More &amp; Apply</button>
+            </article>
+
+            <article class="card-item">
+                <div class="mini-card mini-blue">
+                    <span>AMERICAN EXPRESS</span>
+                    <span>BLUE CASH</span>
+                </div>
+                <h3>Blue Cash Everyday®</h3>
+                <div class="annual-fee">Illustrative Annual Fee: $0 Demo</div>
+                <ul class="card-perks">
+                    <li>Cash back on online retail and fuel</li>
+                    <li>Introductory APR offer preview</li>
+                    <li>Zero liability fraud protection</li>
+                </ul>
+                <button type="button" class="btn btn-primary" onclick="openModal('Blue Cash Everyday®')">Learn More &amp; Apply</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- Benefits Strip -->
+    <section class="benefits-strip" id="benefits">
+        <div class="benefits-grid">
+            <div class="benefit-box">
+                <h4>24/7 Fraud Protection</h4>
+                <p>Real-time alerts and zero liability coverage help keep every transaction secure.</p>
+            </div>
+            <div class="benefit-box">
+                <h4>Flexible Rewards</h4>
+                <p>Redeem points for travel, statement credits, gift cards, or partner transfers.</p>
+            </div>
+            <div class="benefit-box">
+                <h4>Global Acceptance</h4>
+                <p>Manage your card seamlessly at home or abroad with instant mobile notifications.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="support">
+        <p>Demo landing page built as a single-file ASP.NET Core Razor Page (<code>Index.cshtml</code>). All card terms, fees, and offers shown above are illustrative placeholders for local testing only and are not affiliated with American Express.</p>
+    </footer>
+
+    <!-- Demo Application Modal -->
+    <div class="modal-backdrop" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <h3 id="modalTitle">Demo Card Inquiry</h3>
+            <p>Local test form only — no data is transmitted or stored.</p>
+            <form id="demoForm" onsubmit="handleDemoSubmit(event)">
+                <div class="form-group">
+                    <label for="selectedCard">Selected Card</label>
+                    <select id="selectedCard">
+                        <option value="Platinum Card®">Platinum Card®</option>
+                        <option value="Gold Card">Gold Card</option>
+                        <option value="Blue Cash Everyday®">Blue Cash Everyday®</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Alex Rivera" required />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="alex@example.com" required />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Demo</button>
+                </div>
+                <div class="confirmation-msg" id="confirmMsg">
+                    Demo inquiry captured locally. You can close this window.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(cardName) {
+            const modal = document.getElementById("applyModal");
+            const select = document.getElementById("selectedCard");
+            const confirmMsg = document.getElementById("confirmMsg");
+            confirmMsg.style.display = "none";
+            if (cardName && Array.from(select.options).some(o => o.value === cardName)) {
+                select.value = cardName;
+            }
+            modal.classList.add("open");
+        }
+
+        function closeModal() {
+            document.getElementById("applyModal").classList.remove("open");
+        }
+
+        function handleDemoSubmit(event) {
+            event.preventDefault();
+            document.getElementById("confirmMsg").style.display = "block";
+        }
+    </script>
+</body>
+</html>
